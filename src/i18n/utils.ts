@@ -34,6 +34,12 @@ export function useTranslations(lang: Lang) {
   return (key: TranslationKey): string => t(lang, key);
 }
 
+// Elige el idioma de un campo traducible `{ es, en, pt }` de las colecciones.
+// Lo reutilizan las secciones al renderizar contenido (ver content.config.ts).
+export function pickLocalized(value: Record<Lang, string>, lang: Lang): string {
+  return value[lang];
+}
+
 // Idioma a partir de la URL (primer segmento del pathname). Como todas las
 // rutas llevan prefijo, cae al idioma por defecto solo fuera de /es|en|pt/.
 export function getLangFromUrl(url: URL): Lang {

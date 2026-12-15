@@ -1,0 +1,7 @@
+# Ejemplo. Reemplazar con los servicios reales del cliente (paso 19).
+orden: 3
+icono: placeholder # nombre de un SVG en src/icons/ (paso 8)
+nombre:
+  es: "[Servicio ES]"
+  en: "[Service EN]"
+  pt: "[Serviço PT]"

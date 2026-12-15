@@ -1,0 +1,17 @@
+# Ejemplo. Reemplazar con las habitaciones reales del cliente (paso 19).
+orden: 2
+tipo: privada
+capacidad: 4
+banio: privado
+precio_desde: null # null => se muestra [PRECIO]
+moneda: USD
+unidad_precio: habitacion
+# fotos: pendientes del cliente (se agregan como ./fotos/archivo.jpg)
+nombre:
+  es: "[Nombre habitación ES]"
+  en: "[Room name EN]"
+  pt: "[Nome do quarto PT]"
+descripcion:
+  es: "[Descripción ES]"
+  en: "[Description EN]"
+  pt: "[Descrição PT]"

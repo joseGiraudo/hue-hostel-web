@@ -1,0 +1,10 @@
+# Ejemplo. Reemplazar con las preguntas reales del cliente (paso 19).
+orden: 2
+pregunta:
+  es: "[Pregunta ES]"
+  en: "[Question EN]"
+  pt: "[Pergunta PT]"
+respuesta:
+  es: "[Respuesta ES]"
+  en: "[Answer EN]"
+  pt: "[Resposta PT]"
