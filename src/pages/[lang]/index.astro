@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Franjas from '../../components/Franjas.astro';
 import SobreHue from '../../components/SobreHue.astro';
+import Habitaciones from '../../components/Habitaciones.astro';
 import { languages, t, type Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
@@ -16,5 +17,6 @@ const { lang } = Astro.params as { lang: Lang };
   <Hero lang={lang} />
   <Franjas />
   <SobreHue lang={lang} />
-  {/* Las siguientes secciones (Habitaciones, etc.) llegan en los pasos 7+. */}
+  <Habitaciones lang={lang} />
+  {/* Las siguientes secciones (Servicios, etc.) llegan en los pasos 8+. */}
 </BaseLayout>

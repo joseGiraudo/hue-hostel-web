@@ -1,0 +1,158 @@
+---
+// Habitaciones: grilla de tarjetas desde la colección (ver docs/diseno.md,
+// sección 5). Fondo --sand-100, tarjetas blancas con foto 4:3. Sin sombra
+// (la sombra única se reserva al menú, la tarjeta del hero y el botón flotante).
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { t, pickLocalized, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const habitaciones = (await getCollection('habitaciones')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+---
+
+<section id="habitaciones" class="rooms">
+  <div class="rooms__inner container">
+    <header class="rooms__head">
+      <p class="text-label rooms__eyebrow">{t(lang, 'rooms.eyebrow')}</p>
+      <h2 class="text-h1 rooms__title">{t(lang, 'rooms.title')}</h2>
+    </header>
+
+    <ul class="rooms__grid" role="list">
+      {
+        habitaciones.map(({ data }) => {
+          const foto = data.fotos?.[0];
+          const bathKey =
+            data.banio === 'privado' ? 'room.bath.private' : 'room.bath.shared';
+          const unitKey =
+            data.unidad_precio === 'persona' ? 'room.perPerson' : 'room.perRoom';
+          // null => placeholder visible (no se inventan precios).
+          const precio =
+            data.precio_desde === null
+              ? '[PRECIO]'
+              : `${data.moneda} ${data.precio_desde}`;
+          return (
+            <li class="room-card">
+              <div class="room-card__media">
+                {foto ? (
+                  <Image
+                    class="room-card__photo"
+                    src={foto}
+                    alt={pickLocalized(data.nombre, lang)}
+                    loading="lazy"
+                    widths={[280, 400, 560]}
+                    sizes="(min-width: 760px) 360px, 100vw"
+                  />
+                ) : (
+                  <div class="room-card__placeholder" aria-hidden="true" />
+                )}
+              </div>
+
+              <div class="room-card__body">
+                <h3 class="text-h3 room-card__name">
+                  {pickLocalized(data.nombre, lang)}
+                </h3>
+                <p class="text-small room-card__meta">
+                  {data.capacidad} {t(lang, 'room.guests')} · {t(lang, bathKey)}
+                </p>
+                <p class="room-card__price">
+                  <span class="text-small room-card__from">{t(lang, 'room.from')}</span>
+                  <span class="text-h3 room-card__amount">{precio}</span>
+                  <span class="text-small room-card__unit">{t(lang, unitKey)}</span>
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rooms {
+    background: var(--sand-100);
+    padding-block: 64px;
+  }
+
+  .rooms__eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .rooms__title {
+    color: var(--ink);
+  }
+
+  .rooms__grid {
+    list-style: none;
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .room-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .room-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .room-card__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Espacio para la foto hasta que el cliente la cargue (paso 19). */
+  .room-card__placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--sand-300);
+  }
+
+  .room-card__body {
+    padding: var(--space-6);
+  }
+
+  .room-card__meta {
+    color: var(--ink-muted);
+    margin-top: var(--space-2);
+  }
+
+  .room-card__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .room-card__from,
+  .room-card__unit {
+    color: var(--ink-muted);
+  }
+
+  .room-card__amount {
+    color: var(--ink);
+  }
+
+  @media (min-width: 760px) {
+    .rooms {
+      padding-block: var(--space-24);
+    }
+  }
+</style>

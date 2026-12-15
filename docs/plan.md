@@ -11,7 +11,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 ## Etapa 2 — Secciones (comparar cada una con docs/referencias/)
 - [x] **5. Hero y franjas**
 - [x] **6. Sobre Hué**
-- [ ] **7. Habitaciones** (desde la colección)
+- [x] **7. Habitaciones** (desde la colección)
 - [ ] **8. Servicios** (íconos SVG en src/icons/)
 - [ ] **9. Galería** con visor accesible
 - [ ] **10. Ubicación** con mapa embebido y carga diferida

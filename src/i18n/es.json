@@ -34,9 +34,15 @@
   "form.submit": "Consultar por WhatsApp",
   "form.error.dates": "La salida tiene que ser después de la entrada",
 
+  "rooms.eyebrow": "Habitaciones",
+  "rooms.title": "Elegí cómo querés dormir",
+
   "room.from": "Desde",
   "room.perPerson": "por persona / noche",
   "room.perRoom": "por habitación / noche",
+  "room.guests": "personas",
+  "room.bath.private": "Baño privado",
+  "room.bath.shared": "Baño compartido",
 
   "footer.tagline": "Hostel en Punta del Diablo, Rocha, Uruguay.",
   "footer.contact": "Contacto",
