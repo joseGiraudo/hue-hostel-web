@@ -1,6 +1,6 @@
 # Plan de desarrollo
 
-Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo plan (`Shift+Tab`). Hacer commit al terminar cada paso y marcarlo con [x].
+Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo plan (`Shift+Tab`). Hacer commit al terminar cada paso (no incluir a claude como colaborador) y marcarlo con [x].
 
 ## Etapa 1 — Base
 - [ ] **1. Proyecto Astro.** *"Leé CLAUDE.md y docs/contenido-i18n.md. Creá el proyecto Astro con TypeScript estricto, configurá el i18n (es, en, pt con prefijo), la redirección de / a /es/ y la estructura de carpetas. Importá src/styles/tokens.css en un layout base. Todavía sin diseño."*
