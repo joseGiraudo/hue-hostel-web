@@ -1,0 +1,21 @@
+orden: 4
+tipo: privada
+capacidad: 2
+camas: 1 cama doble
+banio: "privado"
+precio_desde: null
+moneda: USD
+unidad_precio: habitacion
+fotos: []
+nombre:
+  es: Habitación doble
+  en: Double room
+  pt: Quarto duplo
+descripcion:
+  es: Para parejas o dos amigos que buscan algo más de tranquilidad. Una cama doble y la privacidad de un cuarto propio, a pasos de la playa.
+  en: For couples or two friends looking for a bit more peace and quiet. One double bed and the privacy of your own room, steps from the beach.
+  pt: Para casais ou dois amigos que procuram um pouco mais de tranquilidade. Uma cama de casal e a privacidade de um quarto só seu, a poucos passos da praia.
+destacados:
+  - es: 1 cama doble
+    en: 1 double bed
+    pt: 1 cama de casal

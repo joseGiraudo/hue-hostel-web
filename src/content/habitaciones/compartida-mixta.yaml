@@ -1,0 +1,21 @@
+orden: 1
+tipo: compartida
+capacidad: 8
+camas: 8 en literas
+banio: "compartido"
+precio_desde: null
+moneda: USD
+unidad_precio: persona
+fotos: []
+nombre:
+  es: Habitación compartida mixta
+  en: Mixed shared dorm
+  pt: Quarto compartilhado misto
+descripcion:
+  es: La opción para viajar liviano y conocer gente. Ocho camas en literas para quienes vienen solos o con amigos y quieren pasar los días entre la playa y el deck.
+  en: The way to travel light and meet people. Eight bunk beds for solo travellers and friends who want to spend their days between the beach and the deck.
+  pt: O jeito de viajar leve e conhecer gente. Oito camas em beliches para quem vem sozinho ou com amigos e quer passar os dias entre a praia e o deck.
+destacados:
+  - es: 8 camas en literas
+    en: 8 bunk beds
+    pt: 8 camas em beliches

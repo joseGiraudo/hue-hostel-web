@@ -1,0 +1,24 @@
+orden: 2
+tipo: compartida
+capacidad: 8
+camas: 8 en literas
+banio: "compartido"
+precio_desde: null
+moneda: USD
+unidad_precio: persona
+fotos: []
+nombre:
+  es: Habitación compartida femenina
+  en: Female shared dorm
+  pt: Quarto compartilhado feminino
+descripcion:
+  es: Un espacio solo para mujeres, ideal si viajás sola o con amigas. Ocho camas en literas con el mismo ambiente relajado de toda la casa.
+  en: A women-only space, ideal if you're travelling alone or with friends. Eight bunk beds with the same laid-back vibe as the rest of the house.
+  pt: Um espaço só para mulheres, ideal se você viaja sozinha ou com amigas. Oito camas em beliches com o mesmo clima tranquilo de toda a casa.
+destacados:
+  - es: Solo mujeres
+    en: Women only
+    pt: Só mulheres
+  - es: 8 camas en literas
+    en: 8 bunk beds
+    pt: 8 camas em beliches

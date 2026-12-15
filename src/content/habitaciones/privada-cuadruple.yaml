@@ -1,0 +1,24 @@
+orden: 3
+tipo: privada
+capacidad: 4
+camas: 4 en literas
+banio: privado
+precio_desde: null
+moneda: USD
+unidad_precio: habitacion
+fotos: []
+nombre:
+  es: Habitación cuádruple con baño privado
+  en: Quadruple room with private bathroom
+  pt: Quarto quádruplo com banheiro privativo
+descripcion:
+  es: Para grupos de amigos o familias que quieren su propio espacio sin perderse la vida del hostel. Cuatro camas en literas y baño privado.
+  en: For groups of friends or families who want their own space without missing out on hostel life. Four bunk beds and a private bathroom.
+  pt: Para grupos de amigos ou famílias que querem seu próprio espaço sem perder a vida do hostel. Quatro camas em beliches e banheiro privativo.
+destacados:
+  - es: Baño privado
+    en: Private bathroom
+    pt: Banheiro privativo
+  - es: 4 camas en literas
+    en: 4 bunk beds
+    pt: 4 camas em beliches
