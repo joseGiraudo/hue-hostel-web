@@ -2,6 +2,9 @@
   "site.title": "Hué Hostel",
   "test.heading": "Hué Hostel — site em construção",
 
+  "meta.title": "Hué Hostel — Punta del Diablo, Uruguai",
+  "meta.description": "Hostel em Punta del Diablo, Uruguai. Dias tranquilos perto do mar. Consulte disponibilidade direto pelo WhatsApp, sem comissões.",
+
   "nav.rooms": "Quartos",
   "nav.services": "Serviços",
   "nav.location": "Localização",
@@ -22,5 +25,16 @@
 
   "room.from": "A partir de",
   "room.perPerson": "por pessoa / noite",
-  "room.perRoom": "por quarto / noite"
+  "room.perRoom": "por quarto / noite",
+
+  "footer.tagline": "Hostel em Punta del Diablo, Rocha, Uruguai.",
+  "footer.contact": "Contato",
+  "footer.follow": "Siga a gente",
+  "footer.privacy": "Política de privacidade",
+  "footer.rights": "Todos os direitos reservados.",
+
+  "a11y.skipToContent": "Pular para o conteúdo",
+  "a11y.homeLink": "Início, Hué Hostel",
+  "a11y.primaryNav": "Navegação principal",
+  "a11y.langSelector": "Selecionar idioma"
 }

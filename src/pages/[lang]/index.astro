@@ -9,6 +9,16 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 ---
 
-<BaseLayout lang={lang} title={t(lang, 'site.title')}>
-  <h1>{t(lang, 'test.heading')}</h1>
+<BaseLayout lang={lang} title={t(lang, 'meta.title')}>
+  {/* Placeholder temporal: las secciones (hero, etc.) llegan en los pasos 5+. */}
+  <section class="placeholder container">
+    <h1 class="text-h1">{t(lang, 'test.heading')}</h1>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Espacio superior para no quedar bajo el header flotante (provisional). */
+  .placeholder {
+    padding-block: 160px var(--space-24);
+  }
+</style>

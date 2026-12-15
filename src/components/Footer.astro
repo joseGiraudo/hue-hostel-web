@@ -1,0 +1,133 @@
+---
+// Footer (ver docs/diseno.md, sección 12). Fondo --mint-300.
+// Logo, contacto, redes, política de privacidad e idioma.
+// Contacto/redes salen de src/config.ts (hoy placeholders del cliente).
+import { t, type Lang } from '../i18n/utils';
+import LangSwitcher from './LangSwitcher.astro';
+import { site } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+// La página de privacidad se crea en el paso 17; por ahora la ruta es la futura.
+const privacyHref = `/${lang}/privacidad/`;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="logo__disc"><span class="logo__word">Hué</span></span>
+        <p class="text-small">{t(lang, 'footer.tagline')}</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="text-label">{t(lang, 'footer.contact')}</h2>
+        <ul>
+          <li><a href={whatsappUrl}>WhatsApp</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="text-label">{t(lang, 'footer.follow')}</h2>
+        <ul>
+          <li><a href={site.instagram} rel="me">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="text-small">© {year} Hué Hostel · {t(lang, 'footer.rights')}</p>
+      <a class="text-small site-footer__privacy" href={privacyHref}>
+        {t(lang, 'footer.privacy')}
+      </a>
+      <LangSwitcher lang={lang} />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-24);
+    padding-block: var(--space-12);
+    background: var(--mint-300);
+    color: var(--ink);
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 40ch;
+  }
+
+  .logo__disc {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: var(--sand-50);
+  }
+
+  .logo__word {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .site-footer__col h2 {
+    margin-bottom: var(--space-4);
+    color: var(--ink);
+  }
+
+  .site-footer__col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* --ink (no --sea-700) sobre --mint-300 para asegurar contraste AA. */
+  .site-footer a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(58, 42, 30, 0.15);
+  }
+
+  .site-footer__bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+</style>

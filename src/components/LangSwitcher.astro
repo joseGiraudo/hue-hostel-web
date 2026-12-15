@@ -1,0 +1,59 @@
+---
+// Selector de idioma ES · EN · PT. Preserva el sub-camino de la URL actual.
+// Se usa en el header (sobre pastilla blanca) y en el footer (sobre --mint-300).
+import { t, getAlternatePaths, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const alternates = getAlternatePaths(Astro.url);
+const labels: Record<Lang, string> = { es: 'ES', en: 'EN', pt: 'PT' };
+---
+
+<nav class="lang-switcher" aria-label={t(lang, 'a11y.langSelector')}>
+  {
+    alternates.map(({ lang: l, path }, i) => (
+      <>
+        {i > 0 && <span class="lang-sep" aria-hidden="true">·</span>}
+        <a
+          class:list={['lang-link', { 'is-active': l === lang }]}
+          href={path}
+          hreflang={l}
+          lang={l}
+          aria-current={l === lang ? 'true' : undefined}
+        >
+          {labels[l]}
+        </a>
+      </>
+    ))
+  }
+</nav>
+
+<style>
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  /* --ink (no --ink-muted) para pasar AA también sobre --mint-300. */
+  .lang-link {
+    padding: var(--space-1);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .lang-link.is-active {
+    color: var(--sea-700);
+  }
+
+  .lang-sep {
+    color: var(--ink);
+    opacity: 0.5;
+  }
+</style>

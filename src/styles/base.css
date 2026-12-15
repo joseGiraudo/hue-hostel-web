@@ -1,0 +1,119 @@
+/* Estilos base globales. Los valores salen de tokens.css (no inventar). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sand-50); /* nunca blanco puro */
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--sea-700);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Foco visible en --sea-700 (accesibilidad). */
+:focus-visible {
+  outline: 3px solid var(--sea-700);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Contenedor: 1200px, margen lateral --space-4 (celular) / --space-8 (escritorio). */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 760px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* Enlace para saltar al contenido (lectores de pantalla y teclado). */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -80px;
+  z-index: 100;
+  background: var(--sea-700);
+  color: var(--white);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* Botones: píldora, alto mínimo 48px, área táctil >= 44px. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--sea-700);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--wood-500); /* solo decorativo, nunca para texto */
+}
+
+.btn:hover {
+  filter: brightness(0.94);
+}
+
+/* Variante compacta para el header. */
+.btn-sm {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: 15px;
+}
