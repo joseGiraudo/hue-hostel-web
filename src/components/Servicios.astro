@@ -1,0 +1,115 @@
+---
+// Servicios: grilla de ítems con ícono en disco y texto (ver docs/diseno.md,
+// sección 6). 4 columnas en escritorio. Los SVG viven en src/icons/ y se
+// resuelven por el campo `icono` de la colección; se inyectan en línea.
+import { getCollection } from 'astro:content';
+import { t, pickLocalized, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Todos los SVG de src/icons/ como texto, indexados por nombre de archivo.
+const iconModules = import.meta.glob<string>('../icons/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const icons: Record<string, string> = {};
+for (const [path, svg] of Object.entries(iconModules)) {
+  const name = path.split('/').pop()!.replace('.svg', '');
+  icons[name] = svg;
+}
+
+const servicios = (await getCollection('servicios')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+---
+
+<section id="servicios" class="services">
+  <div class="services__inner container">
+    <header class="services__head">
+      <p class="text-label services__eyebrow">{t(lang, 'services.eyebrow')}</p>
+      <h2 class="text-h1 services__title">{t(lang, 'services.title')}</h2>
+    </header>
+
+    <ul class="services__grid" role="list">
+      {
+        servicios.map(({ data }) => {
+          const svg = icons[data.icono] ?? icons.placeholder;
+          return (
+            <li class="service">
+              <span class="service__disc" set:html={svg} />
+              <span class="text-body service__name">
+                {pickLocalized(data.nombre, lang)}
+              </span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-block: 64px;
+  }
+
+  .services__eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .services__title {
+    color: var(--ink);
+  }
+
+  .services__grid {
+    list-style: none;
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-8) var(--space-6);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  /* Disco --mint-100 de 52px con el ícono de 24px en --sea-700. */
+  .service__disc {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    background: var(--mint-100);
+    color: var(--sea-700);
+  }
+
+  .service__disc :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  .service__name {
+    color: var(--ink);
+  }
+
+  @media (min-width: 760px) {
+    .services {
+      padding-block: var(--space-24);
+    }
+
+    .services__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
