@@ -230,6 +230,7 @@ const waConfig = {
 
 <script>
   import { buildWhatsappUrl, type ConsultaData, type MessageLabels } from '../scripts/whatsapp-message';
+  import { trackEvent } from '../scripts/analytics';
 
   interface WaConfig {
     number: string;
@@ -301,8 +302,8 @@ const waConfig = {
         comment: comment.value,
       };
 
-      // TODO (paso 15 — Analytics): registrar el evento `consulta_whatsapp`
-      // con { lang, room } (sin datos personales) antes de abrir WhatsApp.
+      // Evento de conversión (sin datos personales: solo idioma y habitación).
+      trackEvent('consulta_whatsapp', { lang: config.lang, room: data.room });
 
       window.location.href = buildWhatsappUrl(config.number, data, config.labels);
     });

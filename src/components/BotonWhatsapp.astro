@@ -1,7 +1,7 @@
 ---
 // Botón flotante de WhatsApp: 60px, --sea-700, fijo abajo a la derecha
 // (ver docs/diseno.md, sección 13). Enlace directo a wa.me sin texto; funciona
-// aunque no cargue JS. El evento `click_whatsapp` se agrega en el paso 15.
+// aunque no cargue JS. Con JS registra el evento `click_whatsapp`.
 import { t, type Lang } from '../i18n/utils';
 import { site } from '../config';
 import whatsappIcon from '../icons/whatsapp.svg?raw';
@@ -20,6 +20,7 @@ const { lang } = Astro.props;
   rel="noopener"
   aria-label={t(lang, 'a11y.whatsappFloat')}
   data-whatsapp-float
+  data-lang={lang}
 >
   <span class="wa-float__icon" set:html={whatsappIcon} />
 </a>
@@ -61,3 +62,12 @@ const { lang } = Astro.props;
     }
   }
 </style>
+
+<script>
+  import { trackEvent } from '../scripts/analytics';
+
+  const btn = document.querySelector<HTMLAnchorElement>('[data-whatsapp-float]');
+  btn?.addEventListener('click', () => {
+    trackEvent('click_whatsapp', { lang: btn.dataset.lang ?? '' });
+  });
+</script>
