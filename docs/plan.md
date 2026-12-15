@@ -16,7 +16,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 - [x] **9. Galería** con visor accesible
 - [x] **10. Ubicación** con mapa embebido y carga diferida
 - [x] **11. Opiniones**
-- [ ] **12. Preguntas frecuentes**
+- [x] **12. Preguntas frecuentes**
 
 ## Etapa 3 — Conversión
 - [ ] **13. Formulario de WhatsApp.** *"Implementá el formulario según docs/diseno.md: validación, mensaje en los 3 idiomas, enlace wa.me y alternativa sin JS. Agregá tests unitarios de la función que arma el mensaje."*
