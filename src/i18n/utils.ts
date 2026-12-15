@@ -14,14 +14,42 @@ export const htmlLang: Record<Lang, string> = {
   pt: 'pt-BR',
 };
 
-const dictionaries: Record<Lang, Record<string, string>> = { es, en, pt };
+// Las claves de interfaz se derivan del archivo por defecto (es.json): así
+// t() solo acepta claves existentes y el build falla ante un typo.
+export type TranslationKey = keyof typeof es;
 
-export function isLang(value: string): value is Lang {
-  return (languages as readonly string[]).includes(value);
+const dictionaries: Record<Lang, Record<TranslationKey, string>> = { es, en, pt };
+
+export function isLang(value: string | undefined): value is Lang {
+  return value !== undefined && (languages as readonly string[]).includes(value);
 }
 
-// Traduce una clave al idioma dado, con fallback al idioma por defecto y,
-// en último caso, a la propia clave. El helper completo llega en el paso 2.
-export function t(lang: Lang, key: string): string {
-  return dictionaries[lang][key] ?? dictionaries[defaultLang][key] ?? key;
+// Traduce una clave al idioma dado, con fallback al idioma por defecto.
+export function t(lang: Lang, key: TranslationKey): string {
+  return dictionaries[lang][key] ?? dictionaries[defaultLang][key];
+}
+
+// Versión "currificada" para usar dentro de un componente: const tr = useTranslations(lang).
+export function useTranslations(lang: Lang) {
+  return (key: TranslationKey): string => t(lang, key);
+}
+
+// Idioma a partir de la URL (primer segmento del pathname). Como todas las
+// rutas llevan prefijo, cae al idioma por defecto solo fuera de /es|en|pt/.
+export function getLangFromUrl(url: URL): Lang {
+  const segment = url.pathname.split('/')[1];
+  return isLang(segment) ? segment : defaultLang;
+}
+
+// Devuelve el pathname actual pero en otro idioma, preservando el sub-camino.
+// Útil para el selector de idioma y los hreflang. Ej.: /es/ -> /en/.
+export function getLocalizedPath(url: URL, lang: Lang): string {
+  const segments = url.pathname.split('/');
+  segments[1] = lang;
+  return segments.join('/');
+}
+
+// Pares { lang, path } para los 3 idiomas, para armar hreflang y el selector.
+export function getAlternatePaths(url: URL): { lang: Lang; path: string }[] {
+  return languages.map((lang) => ({ lang, path: getLocalizedPath(url, lang) }));
 }

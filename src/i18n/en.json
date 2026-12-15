@@ -1,4 +1,26 @@
 {
   "site.title": "Hué Hostel",
-  "test.heading": "Hué Hostel — site under construction"
+  "test.heading": "Hué Hostel — site under construction",
+
+  "nav.rooms": "Rooms",
+  "nav.services": "Services",
+  "nav.location": "Location",
+  "nav.faq": "FAQ",
+
+  "cta.availability": "Check availability",
+  "cta.rooms": "View rooms",
+
+  "form.checkin": "Check-in",
+  "form.checkout": "Check-out",
+  "form.guests": "Guests",
+  "form.room": "Room",
+  "form.room.any": "No preference",
+  "form.name": "Name",
+  "form.comment": "Comment (optional)",
+  "form.submit": "Ask on WhatsApp",
+  "form.error.dates": "Check-out must be after check-in",
+
+  "room.from": "From",
+  "room.perPerson": "per person / night",
+  "room.perRoom": "per room / night"
 }

@@ -1,4 +1,26 @@
 {
   "site.title": "Hué Hostel",
-  "test.heading": "Hué Hostel — sitio en construcción"
+  "test.heading": "Hué Hostel — sitio en construcción",
+
+  "nav.rooms": "Habitaciones",
+  "nav.services": "Servicios",
+  "nav.location": "Ubicación",
+  "nav.faq": "Preguntas",
+
+  "cta.availability": "Consultar disponibilidad",
+  "cta.rooms": "Ver habitaciones",
+
+  "form.checkin": "Entrada",
+  "form.checkout": "Salida",
+  "form.guests": "Personas",
+  "form.room": "Habitación",
+  "form.room.any": "Me da igual",
+  "form.name": "Nombre",
+  "form.comment": "Comentario (opcional)",
+  "form.submit": "Consultar por WhatsApp",
+  "form.error.dates": "La salida tiene que ser después de la entrada",
+
+  "room.from": "Desde",
+  "room.perPerson": "por persona / noche",
+  "room.perRoom": "por habitación / noche"
 }
