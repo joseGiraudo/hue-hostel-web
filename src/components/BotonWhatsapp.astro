@@ -1,0 +1,63 @@
+---
+// Botón flotante de WhatsApp: 60px, --sea-700, fijo abajo a la derecha
+// (ver docs/diseno.md, sección 13). Enlace directo a wa.me sin texto; funciona
+// aunque no cargue JS. El evento `click_whatsapp` se agrega en el paso 15.
+import { t, type Lang } from '../i18n/utils';
+import { site } from '../config';
+import whatsappIcon from '../icons/whatsapp.svg?raw';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<a
+  class="wa-float"
+  href={`https://wa.me/${site.whatsapp}`}
+  target="_blank"
+  rel="noopener"
+  aria-label={t(lang, 'a11y.whatsappFloat')}
+  data-whatsapp-float
+>
+  <span class="wa-float__icon" set:html={whatsappIcon} />
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-full);
+    background: var(--sea-700);
+    color: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .wa-float:hover {
+    filter: brightness(0.94);
+  }
+
+  .wa-float__icon {
+    display: grid;
+    place-items: center;
+  }
+
+  .wa-float__icon :global(svg) {
+    width: 32px;
+    height: 32px;
+  }
+
+  @media (min-width: 760px) {
+    .wa-float {
+      right: var(--space-8);
+      bottom: var(--space-8);
+    }
+  }
+</style>

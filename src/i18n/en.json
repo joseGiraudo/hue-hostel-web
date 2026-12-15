@@ -96,5 +96,6 @@
   "a11y.skipToContent": "Skip to content",
   "a11y.homeLink": "Home, Hué Hostel",
   "a11y.primaryNav": "Main navigation",
-  "a11y.langSelector": "Select language"
+  "a11y.langSelector": "Select language",
+  "a11y.whatsappFloat": "Message us on WhatsApp"
 }

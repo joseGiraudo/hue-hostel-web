@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BotonWhatsapp from '../components/BotonWhatsapp.astro';
 import {
   htmlLang,
   t,
@@ -80,5 +81,6 @@ const ogImage = new URL('/og-image.jpg', origin).href;
       <slot />
     </main>
     <Footer lang={lang} />
+    <BotonWhatsapp lang={lang} />
   </body>
 </html>
