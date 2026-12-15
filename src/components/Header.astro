@@ -12,11 +12,13 @@ interface Props {
 const { lang } = Astro.props;
 const home = `/${lang}/`;
 
+// Rutas absolutas a las secciones de la home: así los enlaces funcionan también
+// desde otras páginas (p. ej. la política de privacidad), no solo en la home.
 const navItems = [
-  { href: '#habitaciones', key: 'nav.rooms' },
-  { href: '#servicios', key: 'nav.services' },
-  { href: '#ubicacion', key: 'nav.location' },
-  { href: '#preguntas', key: 'nav.faq' },
+  { href: `${home}#habitaciones`, key: 'nav.rooms' },
+  { href: `${home}#servicios`, key: 'nav.services' },
+  { href: `${home}#ubicacion`, key: 'nav.location' },
+  { href: `${home}#preguntas`, key: 'nav.faq' },
 ] as const;
 ---
 
@@ -31,7 +33,7 @@ const navItems = [
         {navItems.map((item) => <a href={item.href}>{t(lang, item.key)}</a>)}
       </nav>
       <LangSwitcher lang={lang} />
-      <a class="btn btn-primary btn-sm" href="#disponibilidad">
+      <a class="btn btn-primary btn-sm" href={`${home}#disponibilidad`}>
         {t(lang, 'cta.availability')}
       </a>
     </div>

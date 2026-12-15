@@ -1,0 +1,80 @@
+---
+// Política de privacidad (docs/plan.md, paso 17). Una plantilla, 3 rutas:
+// /es/privacidad/, /en/privacidad/, /pt/privacidad/. El contenido vive en
+// src/i18n/legal.ts. El footer ya enlaza a /{lang}/privacidad/.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages, type Lang } from '../../i18n/utils';
+import { privacidad } from '../../i18n/legal';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const doc = privacidad[lang];
+---
+
+<BaseLayout lang={lang} title={`${doc.title} — Hué Hostel`} description={doc.description}>
+  <article class="legal container">
+    <header class="legal__head">
+      <h1 class="text-h1">{doc.title}</h1>
+      <p class="text-small legal__updated">{doc.updated}</p>
+    </header>
+
+    {doc.intro.map((p) => <p class="text-body-lg legal__lead" set:html={p} />)}
+
+    {
+      doc.sections.map((section) => (
+        <section class="legal__section">
+          <h2 class="text-h2">{section.heading}</h2>
+          {section.body.map((p) => (
+            <p class="text-body" set:html={p} />
+          ))}
+        </section>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    /* Deja aire arriba para no quedar bajo el header flotante. */
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-12);
+    max-width: 760px;
+  }
+
+  .legal__head {
+    margin-bottom: var(--space-8);
+  }
+
+  .legal__head h1 {
+    color: var(--ink);
+  }
+
+  .legal__updated {
+    color: var(--ink-muted);
+    margin-top: var(--space-2);
+  }
+
+  .legal__lead {
+    color: var(--ink);
+  }
+
+  .legal__section {
+    margin-top: var(--space-8);
+  }
+
+  .legal__section h2 {
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal__section p {
+    color: var(--ink);
+  }
+
+  .legal__section p + p {
+    margin-top: var(--space-4);
+  }
+</style>

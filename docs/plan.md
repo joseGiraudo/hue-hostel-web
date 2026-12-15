@@ -25,7 +25,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 
 ## Etapa 4 — Cierre
 - [x] **16. Datos estructurados** `Hostel` (schema.org) y sitemap
-- [ ] **17. Política de privacidad** (Ley 18.331) en los 3 idiomas
+- [x] **17. Política de privacidad** (Ley 18.331) en los 3 idiomas
 - [ ] **18. Revisión de accesibilidad y Lighthouse** en celular (objetivo: 90 o más)
 - [ ] **19. Carga del contenido real** y eliminación de todos los placeholders
 - [ ] **20. Deploy** y conexión del dominio
