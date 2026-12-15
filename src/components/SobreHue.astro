@@ -1,0 +1,80 @@
+---
+// Sobre Hué: dos columnas, texto a la izquierda y foto 4:5 a la derecha
+// (ver docs/diseno.md, sección 4). En celular se apilan.
+import { Image } from 'astro:assets';
+import { t, type Lang } from '../i18n/utils';
+import aboutImage from '../assets/about-deck.png';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<section id="sobre" class="about">
+  <div class="about__inner container">
+    <div class="about__text">
+      <p class="text-label about__eyebrow">{t(lang, 'about.eyebrow')}</p>
+      <h2 class="text-h1 about__title">{t(lang, 'about.title')}</h2>
+      <p class="text-body-lg about__body">{t(lang, 'about.body1')}</p>
+      <p class="text-body-lg about__body">{t(lang, 'about.body2')}</p>
+    </div>
+
+    <div class="about__media">
+      <Image
+        class="about__photo"
+        src={aboutImage}
+        alt={t(lang, 'about.imageAlt')}
+        loading="lazy"
+        widths={[400, 600, 800]}
+        sizes="(min-width: 760px) 45vw, 100vw"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: 64px;
+  }
+
+  .about__inner {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .about__eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .about__title {
+    color: var(--ink);
+  }
+
+  .about__body {
+    color: var(--ink-muted);
+    margin-top: var(--space-4);
+  }
+
+  /* Foto vertical 4:5. */
+  .about__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+
+  @media (min-width: 760px) {
+    .about {
+      padding-block: var(--space-24);
+    }
+
+    .about__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+  }
+</style>
