@@ -57,6 +57,18 @@
   "gallery.photo.deck": "Deck de madera al sol",
   "gallery.photo.beach": "Camino a la playa en Punta del Diablo",
 
+  "location.eyebrow": "Ubicación",
+  "location.title": "En el corazón de Punta del Diablo",
+  "location.body": "A un paso de la playa y de los paradores, en una zona tranquila del pueblo.",
+  "location.addressLabel": "Dirección",
+  "location.directions": "Cómo llegar",
+  "location.dist.beach": "Playa",
+  "location.dist.terminal": "Terminal",
+  "location.dist.port": "Puerto",
+  "location.dist.santaTeresa": "Parque Santa Teresa",
+  "location.mapLoad": "Ver mapa",
+  "location.mapTitle": "Mapa de Hué en Punta del Diablo",
+
   "footer.tagline": "Hostel en Punta del Diablo, Rocha, Uruguay.",
   "footer.contact": "Contacto",
   "footer.follow": "Seguinos",

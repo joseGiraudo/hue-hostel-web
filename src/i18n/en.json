@@ -57,6 +57,18 @@
   "gallery.photo.deck": "Sunny wooden deck",
   "gallery.photo.beach": "Path to the beach in Punta del Diablo",
 
+  "location.eyebrow": "Location",
+  "location.title": "In the heart of Punta del Diablo",
+  "location.body": "Steps from the beach and the beach bars, in a quiet part of town.",
+  "location.addressLabel": "Address",
+  "location.directions": "Get directions",
+  "location.dist.beach": "Beach",
+  "location.dist.terminal": "Bus terminal",
+  "location.dist.port": "Port",
+  "location.dist.santaTeresa": "Santa Teresa Park",
+  "location.mapLoad": "Show map",
+  "location.mapTitle": "Map of Hué in Punta del Diablo",
+
   "footer.tagline": "Hostel in Punta del Diablo, Rocha, Uruguay.",
   "footer.contact": "Contact",
   "footer.follow": "Follow us",

@@ -1,0 +1,226 @@
+---
+// Ubicación: texto + distancias a la izquierda y mapa de Google a la derecha
+// (ver docs/diseno.md, sección 8). Fondo --sky-300: en textos chicos se usa
+// --ink (no --ink-muted). El mapa es de carga diferida: el iframe se inyecta
+// recién al pulsar "Ver mapa" (mejor performance y privacidad / Ley 18.331).
+import { t, type Lang } from '../i18n/utils';
+import { site } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Distancias: destino traducible + valor placeholder (no se inventan datos).
+const distancias = [
+  'location.dist.beach',
+  'location.dist.terminal',
+  'location.dist.port',
+  'location.dist.santaTeresa',
+] as const;
+---
+
+<section id="ubicacion" class="location">
+  <div class="location__inner container">
+    <div class="location__text">
+      <p class="text-label location__eyebrow">{t(lang, 'location.eyebrow')}</p>
+      <h2 class="text-h1 location__title">{t(lang, 'location.title')}</h2>
+      <p class="text-body-lg location__body">{t(lang, 'location.body')}</p>
+
+      <p class="location__address">
+        <span class="text-label">{t(lang, 'location.addressLabel')}</span>
+        <span class="text-body-lg">[DIRECCIÓN]</span>
+      </p>
+
+      <ul class="location__distances" role="list">
+        {
+          distancias.map((key) => (
+            <li class="location__dist">
+              <span class="text-body">{t(lang, key)}</span>
+              <span class="text-body location__dist-value">[X] min</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        class="location__directions"
+        href={site.maps.directions}
+        target="_blank"
+        rel="noopener"
+      >
+        {t(lang, 'location.directions')} →
+      </a>
+    </div>
+
+    <div class="location__map">
+      <button
+        type="button"
+        class="map-embed"
+        data-embed={site.maps.embed}
+        data-title={t(lang, 'location.mapTitle')}
+      >
+        <span class="map-embed__pin" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+        </span>
+        <span class="btn btn-primary btn-sm map-embed__load">
+          {t(lang, 'location.mapLoad')}
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location {
+    background: var(--sky-300);
+    padding-block: 64px;
+  }
+
+  .location__inner {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  /* Sobre --sky-300 el texto va en --ink (no --ink-muted). */
+  .location__eyebrow {
+    color: var(--ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .location__title,
+  .location__body {
+    color: var(--ink);
+  }
+
+  .location__body {
+    margin-top: var(--space-4);
+  }
+
+  .location__address {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-6);
+    color: var(--ink);
+  }
+
+  .location__distances {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+  }
+
+  .location__dist {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .location__dist:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .location__dist-value {
+    font-weight: 600;
+  }
+
+  .location__directions {
+    display: inline-block;
+    margin-top: var(--space-6);
+    color: var(--sea-700);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .location__directions:hover {
+    text-decoration: underline;
+  }
+
+  .location__map {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Fachada del mapa (carga diferida). Pasa a <iframe> al pulsarla. */
+  .map-embed {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--sand-100);
+    color: var(--sea-700);
+    cursor: pointer;
+  }
+
+  .map-embed__pin svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* El span simula el botón sin ser un control anidado (todo el bloque lo es). */
+  .map-embed__load {
+    pointer-events: none;
+  }
+
+  /* El iframe inyectado hereda el radio y el tamaño del contenedor. */
+  .location__map :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+
+  @media (min-width: 760px) {
+    .location {
+      padding-block: var(--space-24);
+    }
+
+    .location__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+  }
+</style>
+
+<script>
+  // Carga diferida del mapa: inyecta el iframe de Google recién al pulsar.
+  const facade = document.querySelector<HTMLButtonElement>('.map-embed');
+  const container = facade?.closest<HTMLElement>('.location__map');
+
+  if (facade && container) {
+    facade.addEventListener(
+      'click',
+      () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = facade.dataset.embed ?? '';
+        iframe.title = facade.dataset.title ?? '';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.allowFullscreen = true;
+        container.replaceChildren(iframe);
+      },
+      { once: true }
+    );
+  }
+</script>

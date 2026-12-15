@@ -6,6 +6,7 @@ import SobreHue from '../../components/SobreHue.astro';
 import Habitaciones from '../../components/Habitaciones.astro';
 import Servicios from '../../components/Servicios.astro';
 import Galeria from '../../components/Galeria.astro';
+import Ubicacion from '../../components/Ubicacion.astro';
 import { languages, t, type Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
@@ -22,5 +23,6 @@ const { lang } = Astro.params as { lang: Lang };
   <Habitaciones lang={lang} />
   <Servicios lang={lang} />
   <Galeria lang={lang} />
-  {/* Las siguientes secciones (Ubicación, etc.) llegan en los pasos 10+. */}
+  <Ubicacion lang={lang} />
+  {/* Las siguientes secciones (Opiniones, etc.) llegan en los pasos 11+. */}
 </BaseLayout>
