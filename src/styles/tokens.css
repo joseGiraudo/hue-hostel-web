@@ -1,0 +1,55 @@
+/* Hué Hostel — tokens de diseño (generado desde el Design System) */
+:root {
+  /* Color */
+  --sand-50: #fbf7ef;
+  --sand-100: #f3eadb;
+  --sand-300: #e8d4b2;
+  --white: #fffdf8;
+  --mint-100: #e1f1ec;
+  --mint-300: #b4dcd3;
+  --butter-300: #efdf9f;
+  --sky-300: #a3d9ee;
+  --wood-500: #a9825d;
+  --sea-700: #25606f;
+  --ink: #3a2a1e;
+  --ink-muted: #6b5544;
+  --line: #e2d6c3;
+
+  /* Tipografía */
+  --font-display: Unbounded, "Outfit", system-ui, sans-serif;
+  --font-sans: Outfit, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-24: 96px;
+
+  /* Bordes */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+
+  /* Sombra */
+  --shadow-soft: 0 8px 24px rgba(58, 42, 30, 0.08);
+}
+
+/* Estilos de texto */
+.text-display { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: 500; letter-spacing: -0.01em; }
+.text-h1 { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: 500; }
+.text-h2 { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 500; }
+.text-h3 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.text-body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.text-body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+.text-small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* En celular el título del hero baja a 36px */
+@media (max-width: 760px) {
+  .text-display { font-size: 36px; line-height: 40px; }
+  .text-h1 { font-size: 30px; line-height: 36px; }
+}
