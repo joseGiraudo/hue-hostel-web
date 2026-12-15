@@ -3,7 +3,7 @@
 Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo plan (`Shift+Tab`). Hacer commit al terminar cada paso (no incluir a claude como colaborador) y marcarlo con [x].
 
 ## Etapa 1 — Base
-- [ ] **1. Proyecto Astro.** *"Leé CLAUDE.md y docs/contenido-i18n.md. Creá el proyecto Astro con TypeScript estricto, configurá el i18n (es, en, pt con prefijo), la redirección de / a /es/ y la estructura de carpetas. Importá src/styles/tokens.css en un layout base. Todavía sin diseño."*
+- [x] **1. Proyecto Astro.** *"Leé CLAUDE.md y docs/contenido-i18n.md. Creá el proyecto Astro con TypeScript estricto, configurá el i18n (es, en, pt con prefijo), la redirección de / a /es/ y la estructura de carpetas. Importá src/styles/tokens.css en un layout base. Todavía sin diseño."*
 - [ ] **2. Textos de interfaz.** *"Creá src/i18n con es.json, en.json y pt.json según docs/contenido-i18n.md, el helper t() y un script `npm run check:i18n` que verifique que las claves coincidan."*
 - [ ] **3. Colecciones.** *"Definí las colecciones habitaciones, servicios, faq y opiniones con esquemas y el helper localized(). Cargá contenido de ejemplo con placeholders [ ] (sin inventar datos)."*
 - [ ] **4. Layout y SEO base.** *"Layout con head por idioma: title, description, hreflang, Open Graph, fuentes y favicon. Header y footer según docs/diseno.md."*

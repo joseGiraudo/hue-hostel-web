@@ -1,0 +1,20 @@
+---
+// Redirección de / al idioma por defecto. En build estático se resuelve con
+// meta refresh (sin SSR); el enlace de respaldo cubre el caso sin JS/meta.
+import { defaultLang } from '../i18n/utils';
+
+const target = `/${defaultLang}/`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Hué Hostel</title>
+  </head>
+  <body>
+    <a href={target}>Hué Hostel</a>
+  </body>
+</html>
