@@ -6,7 +6,8 @@ banio: "privado"
 precio_desde: null
 moneda: USD
 unidad_precio: habitacion
-fotos: []
+fotos:
+  - ./fotos/doble.jpg
 nombre:
   es: Habitación doble
   en: Double room

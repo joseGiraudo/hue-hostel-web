@@ -6,7 +6,8 @@ banio: "compartido"
 precio_desde: null
 moneda: USD
 unidad_precio: persona
-fotos: []
+fotos:
+  - ./fotos/femenina.jpg
 nombre:
   es: Habitación compartida femenina
   en: Female shared dorm

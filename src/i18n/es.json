@@ -23,6 +23,7 @@
   "about.body1": "Hué es un hostel tranquilo en Punta del Diablo, pensado para desconectar y tomarse las cosas con calma, al lado del mar.",
   "about.body2": "Deck al sol, rincones para descansar y gente de todos lados compartiendo el mismo clima relajado. Vení a tu ritmo y quedate el tiempo que quieras.",
   "about.imageAlt": "Huéspedes compartiendo en el deck de Hué bajo el sol",
+  "about.chairsAlt": "Sillas con el logo de Hué Hostel",
 
   "avail.eyebrow": "Reservá directo",
   "avail.title": "Consultá disponibilidad por WhatsApp",
@@ -68,6 +69,11 @@
   "gallery.photo.facade": "Fachada pastel de Hué",
   "gallery.photo.deck": "Deck de madera al sol",
   "gallery.photo.beach": "Camino a la playa en Punta del Diablo",
+  "gallery.photo.front": "Frente de Hué Hostel",
+  "gallery.photo.kitchen": "Cocina del hostel",
+  "gallery.photo.kitchen2": "Otra vista de la cocina",
+  "gallery.photo.chairs": "Sillas para descansar",
+  "gallery.photo.double": "Habitación doble",
 
   "location.eyebrow": "Ubicación",
   "location.title": "En el corazón de Punta del Diablo",

@@ -4,6 +4,7 @@
 import { Image } from 'astro:assets';
 import { t, type Lang } from '../i18n/utils';
 import aboutImage from '../assets/about-deck.png';
+import chairsImage from '../assets/galeria/sillas.jpg';
 
 interface Props {
   lang: Lang;
@@ -19,6 +20,15 @@ const { lang } = Astro.props;
       <h2 class="text-h1 about__title">{t(lang, 'about.title')}</h2>
       <p class="text-body-lg about__body">{t(lang, 'about.body1')}</p>
       <p class="text-body-lg about__body">{t(lang, 'about.body2')}</p>
+
+      <Image
+        class="about__chairs"
+        src={chairsImage}
+        alt={t(lang, 'about.chairsAlt')}
+        loading="lazy"
+        widths={[400, 600, 800]}
+        sizes="(min-width: 760px) 45vw, 100vw"
+      />
     </div>
 
     <div class="about__media">
@@ -57,6 +67,17 @@ const { lang } = Astro.props;
   .about__body {
     color: var(--ink-muted);
     margin-top: var(--space-4);
+  }
+
+  /* Foto alargada con el logo, debajo del texto. Relación 2:1 (ancho:alto):
+     height:auto anula el alto del atributo del <Image> para que mande aspect-ratio. */
+  .about__chairs {
+    width: 100%;
+    height: auto;
+    margin-top: var(--space-8);
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
   }
 
   /* Foto vertical 4:5. */

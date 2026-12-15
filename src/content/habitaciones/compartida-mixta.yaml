@@ -6,7 +6,8 @@ banio: "compartido"
 precio_desde: null
 moneda: USD
 unidad_precio: persona
-fotos: []
+fotos:
+  - ./fotos/compartida.jpg
 nombre:
   es: Habitación compartida mixta
   en: Mixed shared dorm

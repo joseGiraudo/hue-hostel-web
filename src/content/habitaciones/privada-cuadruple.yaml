@@ -6,7 +6,8 @@ banio: privado
 precio_desde: null
 moneda: USD
 unidad_precio: habitacion
-fotos: []
+fotos:
+  - ./fotos/cuadruple.jpg
 nombre:
   es: Habitación cuádruple con baño privado
   en: Quadruple room with private bathroom

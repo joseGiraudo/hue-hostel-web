@@ -1,13 +1,17 @@
 ---
 // Galería: mosaico con algunas fotos a dos filas y un visor accesible
-// (ver docs/diseno.md, sección 7). Las fotos reales disponibles son clicables;
-// los bloques --sand-300 son placeholders hasta cargar las fotos (paso 19).
-// El visor usa <dialog> nativo (Esc, trampa de foco, backdrop) + flechas.
+// (ver docs/diseno.md, sección 7). El visor usa <dialog> nativo (Esc, trampa
+// de foco, backdrop) + flechas.
 import { Image, getImage } from 'astro:assets';
 import { t, type Lang } from '../i18n/utils';
 import fachada from '../assets/galeria/fachada.png';
 import deck from '../assets/galeria/deck.png';
 import playa from '../assets/galeria/playa.png';
+import frente from '../assets/galeria/frente.jpg';
+import cocina from '../assets/galeria/cocina.jpg';
+import cocina2 from '../assets/galeria/cocina2.jpg';
+import sillas from '../assets/galeria/sillas.jpg';
+import doble from '../assets/galeria/doble2.jpg';
 
 interface Props {
   lang: Lang;
@@ -19,6 +23,11 @@ const photos = [
   { src: fachada, altKey: 'gallery.photo.facade' as const },
   { src: deck, altKey: 'gallery.photo.deck' as const },
   { src: playa, altKey: 'gallery.photo.beach' as const },
+  { src: frente, altKey: 'gallery.photo.front' as const },
+  { src: cocina, altKey: 'gallery.photo.kitchen' as const },
+  { src: cocina2, altKey: 'gallery.photo.kitchen2' as const },
+  { src: sillas, altKey: 'gallery.photo.chairs' as const },
+  { src: doble, altKey: 'gallery.photo.double' as const },
 ];
 
 // Versión grande (WebP) para el visor, una por foto.
@@ -26,20 +35,9 @@ const large = await Promise.all(
   photos.map((p) => getImage({ src: p.src, width: 1400, format: 'webp' }))
 );
 
-// Orden del mosaico: foto o placeholder, y si ocupa dos filas.
-type Tile =
-  | { kind: 'photo'; index: number; tall: boolean }
-  | { kind: 'placeholder'; tall: boolean };
-
-const tiles: Tile[] = [
-  { kind: 'photo', index: 0, tall: true },
-  { kind: 'placeholder', tall: false },
-  { kind: 'placeholder', tall: false },
-  { kind: 'photo', index: 1, tall: false },
-  { kind: 'photo', index: 2, tall: true },
-  { kind: 'placeholder', tall: false },
-  { kind: 'placeholder', tall: false },
-];
+// Mosaico: todas las fotos. Algunas ocupan dos filas para dar ritmo.
+const tallIndices = new Set([0, 3, 6]);
+const tiles = photos.map((_, index) => ({ index, tall: tallIndices.has(index) }));
 ---
 
 <section id="galeria" class="gallery">
@@ -51,32 +49,26 @@ const tiles: Tile[] = [
 
     <ul class="gallery__grid" role="list">
       {
-        tiles.map((tile) =>
-          tile.kind === 'photo' ? (
-            <li class:list={['gallery__cell', { 'gallery__cell--tall': tile.tall }]}>
-              <button
-                type="button"
-                class="gallery__tile gallery__tile--photo"
-                data-full={large[tile.index].src}
-                data-alt={t(lang, photos[tile.index].altKey)}
-                aria-label={t(lang, 'gallery.open')}
-              >
-                <Image
-                  class="gallery__photo"
-                  src={photos[tile.index].src}
-                  alt={t(lang, photos[tile.index].altKey)}
-                  loading="lazy"
-                  widths={[280, 400, 600]}
-                  sizes="(min-width: 760px) 300px, 50vw"
-                />
-              </button>
-            </li>
-          ) : (
-            <li class:list={['gallery__cell', { 'gallery__cell--tall': tile.tall }]}>
-              <div class="gallery__tile gallery__placeholder" aria-hidden="true" />
-            </li>
-          )
-        )
+        tiles.map((tile) => (
+          <li class:list={['gallery__cell', { 'gallery__cell--tall': tile.tall }]}>
+            <button
+              type="button"
+              class="gallery__tile gallery__tile--photo"
+              data-full={large[tile.index].src}
+              data-alt={t(lang, photos[tile.index].altKey)}
+              aria-label={t(lang, 'gallery.open')}
+            >
+              <Image
+                class="gallery__photo"
+                src={photos[tile.index].src}
+                alt={t(lang, photos[tile.index].altKey)}
+                loading="lazy"
+                widths={[280, 400, 600]}
+                sizes="(min-width: 760px) 300px, 50vw"
+              />
+            </button>
+          </li>
+        ))
       }
     </ul>
   </div>
