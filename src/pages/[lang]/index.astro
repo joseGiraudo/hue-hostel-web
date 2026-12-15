@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Franjas from '../../components/Franjas.astro';
 import { languages, t, type Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
@@ -10,15 +12,7 @@ const { lang } = Astro.params as { lang: Lang };
 ---
 
 <BaseLayout lang={lang} title={t(lang, 'meta.title')}>
-  {/* Placeholder temporal: las secciones (hero, etc.) llegan en los pasos 5+. */}
-  <section class="placeholder container">
-    <h1 class="text-h1">{t(lang, 'test.heading')}</h1>
-  </section>
+  <Hero lang={lang} />
+  <Franjas />
+  {/* Las siguientes secciones (Sobre Hué, etc.) llegan en los pasos 6+. */}
 </BaseLayout>
-
-<style>
-  /* Espacio superior para no quedar bajo el header flotante (provisional). */
-  .placeholder {
-    padding-block: 160px var(--space-24);
-  }
-</style>

@@ -1,0 +1,33 @@
+---
+// Tres franjas pastel de 10px como la fachada (ver docs/diseno.md, sección 3).
+// Son puramente decorativas: aria-hidden y sin contenido.
+---
+
+<div class="franjas" aria-hidden="true">
+  <span class="franjas__band franjas__band--mint"></span>
+  <span class="franjas__band franjas__band--butter"></span>
+  <span class="franjas__band franjas__band--sand"></span>
+</div>
+
+<style>
+  .franjas {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .franjas__band {
+    height: 10px;
+  }
+
+  .franjas__band--mint {
+    background: var(--mint-300);
+  }
+
+  .franjas__band--butter {
+    background: var(--butter-300);
+  }
+
+  .franjas__band--sand {
+    background: var(--sand-300);
+  }
+</style>

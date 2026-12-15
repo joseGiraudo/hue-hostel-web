@@ -9,7 +9,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 - [x] **4. Layout y SEO base.** *"Layout con head por idioma: title, description, hreflang, Open Graph, fuentes y favicon. Header y footer según docs/diseno.md."*
 
 ## Etapa 2 — Secciones (comparar cada una con docs/referencias/)
-- [ ] **5. Hero y franjas**
+- [x] **5. Hero y franjas**
 - [ ] **6. Sobre Hué**
 - [ ] **7. Habitaciones** (desde la colección)
 - [ ] **8. Servicios** (íconos SVG en src/icons/)
