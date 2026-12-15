@@ -4,6 +4,7 @@ import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BotonWhatsapp from '../components/BotonWhatsapp.astro';
+import SchemaHostel from '../components/SchemaHostel.astro';
 import {
   htmlLang,
   t,
@@ -65,6 +66,9 @@ const ogImage = new URL('/og-image.jpg', origin).href;
     <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Datos estructurados Hostel (schema.org) */}
+    <SchemaHostel lang={lang} description={desc} canonical={canonical} image={ogImage} />
 
     {/* Fuentes: Unbounded 500 (títulos) y Outfit 400/600 (resto). */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />

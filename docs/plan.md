@@ -24,7 +24,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 - [x] **15. Analytics** con los eventos `consulta_whatsapp` y `click_whatsapp`
 
 ## Etapa 4 — Cierre
-- [ ] **16. Datos estructurados** `Hostel` (schema.org) y sitemap
+- [x] **16. Datos estructurados** `Hostel` (schema.org) y sitemap
 - [ ] **17. Política de privacidad** (Ley 18.331) en los 3 idiomas
 - [ ] **18. Revisión de accesibilidad y Lighthouse** en celular (objetivo: 90 o más)
 - [ ] **19. Carga del contenido real** y eliminación de todos los placeholders

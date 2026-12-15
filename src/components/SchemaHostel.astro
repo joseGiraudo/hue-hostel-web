@@ -1,0 +1,36 @@
+---
+// Datos estructurados schema.org (docs/plan.md, paso 16 / docs/alcance.md).
+// JSON-LD de tipo Hostel en el <head>, por idioma. Solo se incluyen datos que
+// conocemos de verdad: NO se inventan teléfono, coordenadas ni dirección exacta
+// (quedan para el paso 19, con los datos reales del cliente).
+import { site } from '../config';
+import { htmlLang, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  description: string;
+  canonical: string;
+  image: string;
+}
+
+const { lang, description, canonical, image } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Hostel',
+  name: 'Hué Hostel',
+  description,
+  url: canonical,
+  inLanguage: htmlLang[lang],
+  image,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Punta del Diablo',
+    addressRegion: 'Rocha',
+    addressCountry: 'UY',
+  },
+  sameAs: [site.instagram],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
