@@ -7,6 +7,7 @@ import Habitaciones from '../../components/Habitaciones.astro';
 import Servicios from '../../components/Servicios.astro';
 import Galeria from '../../components/Galeria.astro';
 import Ubicacion from '../../components/Ubicacion.astro';
+import Opiniones from '../../components/Opiniones.astro';
 import { languages, t, type Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
@@ -24,5 +25,6 @@ const { lang } = Astro.params as { lang: Lang };
   <Servicios lang={lang} />
   <Galeria lang={lang} />
   <Ubicacion lang={lang} />
-  {/* Las siguientes secciones (Opiniones, etc.) llegan en los pasos 11+. */}
+  <Opiniones lang={lang} />
+  {/* Las siguientes secciones (Preguntas, etc.) llegan en los pasos 12+. */}
 </BaseLayout>

@@ -1,0 +1,117 @@
+---
+// Opiniones: 3 tarjetas --sand-100 con la cita, el nombre, el país y la fuente
+// (ver docs/diseno.md, sección 9). SOLO reseñas reales.
+//
+// La colección `opiniones` está intencionalmente desactivada en
+// content.config.ts hasta tener la primera reseña real (un glob sobre la
+// carpeta vacía genera un warning). Mientras tanto se muestran tarjetas con
+// placeholders VISIBLES (no se inventan reseñas). En el paso 19, al cargar las
+// reseñas reales: activar la colección y reemplazar `placeholders` por
+//   const opiniones = (await getCollection('opiniones')).slice(0, 3);
+// mapeando autor, pais, fuente, url y pickLocalized(texto, lang) con fallback.
+import { t, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Placeholders visibles hasta cargar reseñas reales (paso 19).
+const placeholders = [1, 2, 3];
+---
+
+<section id="opiniones" class="reviews">
+  <div class="reviews__inner container">
+    <header class="reviews__head">
+      <p class="text-label reviews__eyebrow">{t(lang, 'reviews.eyebrow')}</p>
+      <h2 class="text-h1 reviews__title">{t(lang, 'reviews.title')}</h2>
+    </header>
+
+    <ul class="reviews__grid" role="list">
+      {
+        placeholders.map(() => (
+          <li class="review">
+            <blockquote class="review__quote text-body-lg">[CITA]</blockquote>
+            <footer class="review__meta">
+              <span class="review__author text-body">[Nombre]</span>
+              <span class="review__detail text-small">[País] · [Fuente]</span>
+            </footer>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    padding-block: 64px;
+  }
+
+  .reviews__eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .reviews__title {
+    color: var(--ink);
+  }
+
+  .reviews__grid {
+    list-style: none;
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+
+  .review {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    background: var(--sand-100);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  .review__quote {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .review__quote::before {
+    content: '“';
+    display: block;
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 0.6;
+    color: var(--sea-700);
+  }
+
+  .review__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .review__author {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .review__detail {
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 760px) {
+    .reviews {
+      padding-block: var(--space-24);
+    }
+
+    .reviews__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

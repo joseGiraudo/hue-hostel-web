@@ -15,7 +15,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 - [x] **8. Servicios** (íconos SVG en src/icons/)
 - [x] **9. Galería** con visor accesible
 - [x] **10. Ubicación** con mapa embebido y carga diferida
-- [ ] **11. Opiniones**
+- [x] **11. Opiniones**
 - [ ] **12. Preguntas frecuentes**
 
 ## Etapa 3 — Conversión
