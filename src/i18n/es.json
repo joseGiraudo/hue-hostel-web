@@ -47,6 +47,16 @@
   "services.eyebrow": "Servicios",
   "services.title": "Todo lo que necesitás, nada de más",
 
+  "gallery.eyebrow": "Galería",
+  "gallery.title": "Un paseo por Hué",
+  "gallery.open": "Ampliar imagen",
+  "gallery.close": "Cerrar",
+  "gallery.prev": "Imagen anterior",
+  "gallery.next": "Imagen siguiente",
+  "gallery.photo.facade": "Fachada pastel de Hué",
+  "gallery.photo.deck": "Deck de madera al sol",
+  "gallery.photo.beach": "Camino a la playa en Punta del Diablo",
+
   "footer.tagline": "Hostel en Punta del Diablo, Rocha, Uruguay.",
   "footer.contact": "Contacto",
   "footer.follow": "Seguinos",

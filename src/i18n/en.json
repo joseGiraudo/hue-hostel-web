@@ -47,6 +47,16 @@
   "services.eyebrow": "Services",
   "services.title": "Everything you need, nothing you don't",
 
+  "gallery.eyebrow": "Gallery",
+  "gallery.title": "A walk around Hué",
+  "gallery.open": "Enlarge image",
+  "gallery.close": "Close",
+  "gallery.prev": "Previous image",
+  "gallery.next": "Next image",
+  "gallery.photo.facade": "Hué's pastel façade",
+  "gallery.photo.deck": "Sunny wooden deck",
+  "gallery.photo.beach": "Path to the beach in Punta del Diablo",
+
   "footer.tagline": "Hostel in Punta del Diablo, Rocha, Uruguay.",
   "footer.contact": "Contact",
   "footer.follow": "Follow us",

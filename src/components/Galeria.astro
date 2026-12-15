@@ -1,0 +1,302 @@
+---
+// Galería: mosaico con algunas fotos a dos filas y un visor accesible
+// (ver docs/diseno.md, sección 7). Las fotos reales disponibles son clicables;
+// los bloques --sand-300 son placeholders hasta cargar las fotos (paso 19).
+// El visor usa <dialog> nativo (Esc, trampa de foco, backdrop) + flechas.
+import { Image, getImage } from 'astro:assets';
+import { t, type Lang } from '../i18n/utils';
+import fachada from '../assets/galeria/fachada.png';
+import deck from '../assets/galeria/deck.png';
+import playa from '../assets/galeria/playa.png';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const photos = [
+  { src: fachada, altKey: 'gallery.photo.facade' as const },
+  { src: deck, altKey: 'gallery.photo.deck' as const },
+  { src: playa, altKey: 'gallery.photo.beach' as const },
+];
+
+// Versión grande (WebP) para el visor, una por foto.
+const large = await Promise.all(
+  photos.map((p) => getImage({ src: p.src, width: 1400, format: 'webp' }))
+);
+
+// Orden del mosaico: foto o placeholder, y si ocupa dos filas.
+type Tile =
+  | { kind: 'photo'; index: number; tall: boolean }
+  | { kind: 'placeholder'; tall: boolean };
+
+const tiles: Tile[] = [
+  { kind: 'photo', index: 0, tall: true },
+  { kind: 'placeholder', tall: false },
+  { kind: 'placeholder', tall: false },
+  { kind: 'photo', index: 1, tall: false },
+  { kind: 'photo', index: 2, tall: true },
+  { kind: 'placeholder', tall: false },
+  { kind: 'placeholder', tall: false },
+];
+---
+
+<section id="galeria" class="gallery">
+  <div class="gallery__inner container">
+    <header class="gallery__head">
+      <p class="text-label gallery__eyebrow">{t(lang, 'gallery.eyebrow')}</p>
+      <h2 class="text-h1 gallery__title">{t(lang, 'gallery.title')}</h2>
+    </header>
+
+    <ul class="gallery__grid" role="list">
+      {
+        tiles.map((tile) =>
+          tile.kind === 'photo' ? (
+            <li class:list={['gallery__cell', { 'gallery__cell--tall': tile.tall }]}>
+              <button
+                type="button"
+                class="gallery__tile gallery__tile--photo"
+                data-full={large[tile.index].src}
+                data-alt={t(lang, photos[tile.index].altKey)}
+                aria-label={t(lang, 'gallery.open')}
+              >
+                <Image
+                  class="gallery__photo"
+                  src={photos[tile.index].src}
+                  alt={t(lang, photos[tile.index].altKey)}
+                  loading="lazy"
+                  widths={[280, 400, 600]}
+                  sizes="(min-width: 760px) 300px, 50vw"
+                />
+              </button>
+            </li>
+          ) : (
+            <li class:list={['gallery__cell', { 'gallery__cell--tall': tile.tall }]}>
+              <div class="gallery__tile gallery__placeholder" aria-hidden="true" />
+            </li>
+          )
+        )
+      }
+    </ul>
+  </div>
+
+  <dialog class="lightbox" aria-label={t(lang, 'gallery.title')}>
+    <div class="lightbox__frame">
+      <img class="lightbox__img" src="" alt="" />
+      <button
+        type="button"
+        class="lightbox__btn lightbox__btn--prev"
+        data-action="prev"
+        aria-label={t(lang, 'gallery.prev')}
+      >‹</button>
+      <button
+        type="button"
+        class="lightbox__btn lightbox__btn--next"
+        data-action="next"
+        aria-label={t(lang, 'gallery.next')}
+      >›</button>
+      <button
+        type="button"
+        class="lightbox__btn lightbox__btn--close"
+        data-action="close"
+        aria-label={t(lang, 'gallery.close')}
+      >×</button>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .gallery {
+    padding-block: 64px;
+  }
+
+  .gallery__eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .gallery__title {
+    color: var(--ink);
+  }
+
+  .gallery__grid {
+    list-style: none;
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+    grid-auto-flow: dense;
+  }
+
+  .gallery__cell {
+    display: flex;
+  }
+
+  .gallery__cell--tall {
+    grid-row: span 2;
+  }
+
+  .gallery__tile {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--sand-300);
+  }
+
+  .gallery__tile--photo {
+    cursor: pointer;
+  }
+
+  .gallery__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery__tile--photo:hover .gallery__photo {
+    transform: scale(1.04);
+  }
+
+  /* Visor */
+  .lightbox {
+    width: min(92vw, 1100px);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(58, 42, 30, 0.82);
+  }
+
+  .lightbox__frame {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .lightbox__img {
+    max-width: 100%;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+  }
+
+  .lightbox__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--sand-50);
+    color: var(--ink);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .lightbox__btn--prev {
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__btn--next {
+    right: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__btn--close {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  @media (min-width: 760px) {
+    .gallery {
+      padding-block: var(--space-24);
+    }
+
+    .gallery__grid {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 240px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery__photo {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Visor de la galería: abre <dialog>, navega con botones y flechas,
+  // cierra con Esc (nativo), backdrop o el botón, y devuelve el foco.
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = dialog?.querySelector<HTMLImageElement>('.lightbox__img');
+  const tiles = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('.gallery__tile--photo')
+  );
+
+  if (dialog && img && tiles.length) {
+    const slides = tiles.map((t) => ({
+      full: t.dataset.full ?? '',
+      alt: t.dataset.alt ?? '',
+    }));
+    let current = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      current = (i + slides.length) % slides.length;
+      img.src = slides[current].full;
+      img.alt = slides[current].alt;
+    };
+
+    const open = (i: number, trigger: HTMLElement) => {
+      opener = trigger;
+      show(i);
+      dialog.showModal();
+    };
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => open(i, tile));
+    });
+
+    dialog.addEventListener('click', (e) => {
+      const action = (e.target as HTMLElement).closest('[data-action]');
+      if (!action) {
+        // Clic fuera del marco (backdrop): cerrar.
+        if (e.target === dialog) dialog.close();
+        return;
+      }
+      const name = action.getAttribute('data-action');
+      if (name === 'close') dialog.close();
+      if (name === 'prev') show(current - 1);
+      if (name === 'next') show(current + 1);
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    dialog.addEventListener('close', () => {
+      opener?.focus();
+      opener = null;
+    });
+  }
+</script>
