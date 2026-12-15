@@ -8,6 +8,7 @@ import Servicios from '../../components/Servicios.astro';
 import Galeria from '../../components/Galeria.astro';
 import Ubicacion from '../../components/Ubicacion.astro';
 import Opiniones from '../../components/Opiniones.astro';
+import Disponibilidad from '../../components/Disponibilidad.astro';
 import Preguntas from '../../components/Preguntas.astro';
 import { languages, t, type Lang } from '../../i18n/utils';
 
@@ -27,6 +28,7 @@ const { lang } = Astro.params as { lang: Lang };
   <Galeria lang={lang} />
   <Ubicacion lang={lang} />
   <Opiniones lang={lang} />
+  <Disponibilidad lang={lang} />
   <Preguntas lang={lang} />
-  {/* Etapa 2 completa. La conversión (formulario, etc.) llega en los pasos 13+. */}
+  {/* Paso 13 hecho (formulario). Faltan botón flotante (14) y analytics (15). */}
 </BaseLayout>

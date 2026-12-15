@@ -24,6 +24,10 @@
   "about.body2": "Deck al sol, rincones para descansar y gente de todos lados compartiendo el mismo clima relajado. Vení a tu ritmo y quedate el tiempo que quieras.",
   "about.imageAlt": "Huéspedes compartiendo en el deck de Hué bajo el sol",
 
+  "avail.eyebrow": "Reservá directo",
+  "avail.title": "Consultá disponibilidad por WhatsApp",
+  "avail.body": "Escribinos y te respondemos al toque. Sin intermediarios ni comisiones de plataformas.",
+
   "form.checkin": "Entrada",
   "form.checkout": "Salida",
   "form.guests": "Personas",
@@ -33,6 +37,14 @@
   "form.comment": "Comentario (opcional)",
   "form.submit": "Consultar por WhatsApp",
   "form.error.dates": "La salida tiene que ser después de la entrada",
+  "form.error.checkin": "La entrada no puede ser antes de hoy",
+  "form.error.name": "Escribí tu nombre",
+  "form.wa.intro": "Hola! Quiero consultar disponibilidad en Hué",
+  "form.wa.nights_one": "noche",
+  "form.wa.nights_other": "noches",
+  "form.wa.guests_one": "persona",
+  "form.wa.guests_other": "personas",
+  "form.wa.lang": "Idioma",
 
   "rooms.eyebrow": "Habitaciones",
   "rooms.title": "Elegí cómo querés dormir",

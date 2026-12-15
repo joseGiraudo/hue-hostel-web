@@ -1,0 +1,310 @@
+---
+// Disponibilidad: bloque --butter-300 con texto a la izquierda y el formulario
+// de consulta a la derecha (ver docs/diseno.md, sección 10 y "Formulario de
+// disponibilidad → WhatsApp"). El envío arma el mensaje en el idioma del
+// visitante y abre wa.me; la lógica vive en src/scripts/whatsapp-message.ts
+// (función pura, con tests). Sin JS, el botón funciona igual como enlace a
+// wa.me sin texto.
+import { getCollection } from 'astro:content';
+import { t, pickLocalized, type Lang } from '../i18n/utils';
+import { site } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const habitaciones = (await getCollection('habitaciones')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+
+// Fecha de hoy (ISO) para el atributo `min`. El script la revalida en cliente
+// contra la fecha real del visitante (este valor queda fijo en el build).
+const hoyIso = new Date().toISOString().slice(0, 10);
+
+// Config y etiquetas que el script del cliente lee desde el DOM (no puede
+// acceder al frontmatter). Las traducciones salen de i18n; el mensaje se arma
+// con buildWhatsappUrl().
+const waConfig = {
+  number: site.whatsapp,
+  lang,
+  labels: {
+    intro: t(lang, 'form.wa.intro'),
+    checkin: t(lang, 'form.checkin'),
+    checkout: t(lang, 'form.checkout'),
+    nightsOne: t(lang, 'form.wa.nights_one'),
+    nightsOther: t(lang, 'form.wa.nights_other'),
+    guestsOne: t(lang, 'form.wa.guests_one'),
+    guestsOther: t(lang, 'form.wa.guests_other'),
+    name: t(lang, 'form.name'),
+    lang: t(lang, 'form.wa.lang'),
+  },
+  errors: {
+    checkin: t(lang, 'form.error.checkin'),
+    dates: t(lang, 'form.error.dates'),
+    name: t(lang, 'form.error.name'),
+  },
+};
+---
+
+<section id="disponibilidad" class="avail">
+  <div class="avail__inner container">
+    <div class="avail__block">
+      <div class="avail__intro">
+        <p class="text-label avail__eyebrow">{t(lang, 'avail.eyebrow')}</p>
+        <h2 class="text-h1 avail__title">{t(lang, 'avail.title')}</h2>
+        <p class="text-body-lg avail__body">{t(lang, 'avail.body')}</p>
+      </div>
+
+      <form class="avail__form" id="consulta-form" novalidate>
+        <div class="field field--half">
+          <label class="field__label" for="checkin">{t(lang, 'form.checkin')}</label>
+          <input class="field__control" type="date" id="checkin" name="checkin" min={hoyIso} required />
+        </div>
+
+        <div class="field field--half">
+          <label class="field__label" for="checkout">{t(lang, 'form.checkout')}</label>
+          <input class="field__control" type="date" id="checkout" name="checkout" min={hoyIso} required />
+        </div>
+
+        <div class="field field--half">
+          <label class="field__label" for="guests">{t(lang, 'form.guests')}</label>
+          <input
+            class="field__control"
+            type="number"
+            id="guests"
+            name="guests"
+            min="1"
+            max="20"
+            value="2"
+            inputmode="numeric"
+            required
+          />
+        </div>
+
+        <div class="field field--half">
+          <label class="field__label" for="room">{t(lang, 'form.room')}</label>
+          <select class="field__control" id="room" name="room">
+            <option value={t(lang, 'form.room.any')}>{t(lang, 'form.room.any')}</option>
+            {
+              habitaciones.map(({ data }) => {
+                const nombre = pickLocalized(data.nombre, lang);
+                return <option value={nombre}>{nombre}</option>;
+              })
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="name">{t(lang, 'form.name')}</label>
+          <input class="field__control" type="text" id="name" name="name" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="comment">{t(lang, 'form.comment')}</label>
+          <textarea class="field__control" id="comment" name="comment" rows="2"></textarea>
+        </div>
+
+        <p class="field__error text-small" id="form-error" role="alert" aria-live="assertive" hidden></p>
+
+        <!-- Sin JS: abre el chat de WhatsApp sin texto (fallback del diseño).
+             Con JS: el script intercepta el clic, valida y arma el mensaje. -->
+        <a
+          class="btn btn-primary avail__submit"
+          id="consulta-submit"
+          href={`https://wa.me/${site.whatsapp}`}
+          data-wa-submit
+        >
+          {t(lang, 'form.submit')}
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    id="wa-config"
+    set:html={JSON.stringify(waConfig)}
+  />
+</section>
+
+<style>
+  .avail {
+    padding-block: 64px;
+  }
+
+  .avail__block {
+    background: var(--butter-300);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr;
+  }
+
+  .avail__eyebrow {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .avail__title {
+    color: var(--ink);
+  }
+
+  .avail__body {
+    color: var(--ink);
+    margin-top: var(--space-4);
+  }
+
+  .avail__form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    grid-column: 1 / -1;
+  }
+
+  .field--half {
+    grid-column: span 1;
+  }
+
+  .field__label {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .field__control {
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--sand-50);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  textarea.field__control {
+    padding-block: var(--space-2);
+    line-height: 26px;
+    resize: vertical;
+  }
+
+  .field__error {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--sea-700);
+    font-weight: 600;
+  }
+
+  .avail__submit {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  @media (min-width: 760px) {
+    .avail {
+      padding-block: var(--space-24);
+    }
+
+    .avail__block {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: var(--space-12);
+      padding: var(--space-12);
+    }
+
+    .avail__submit {
+      width: auto;
+      justify-self: start;
+      padding-inline: var(--space-8);
+    }
+  }
+</style>
+
+<script>
+  import { buildWhatsappUrl, type ConsultaData, type MessageLabels } from '../scripts/whatsapp-message';
+
+  interface WaConfig {
+    number: string;
+    lang: ConsultaData['lang'];
+    labels: MessageLabels;
+    errors: { checkin: string; dates: string; name: string };
+  }
+
+  const form = document.querySelector<HTMLFormElement>('#consulta-form');
+  const configEl = document.querySelector<HTMLScriptElement>('#wa-config');
+  const submit = document.querySelector<HTMLAnchorElement>('#consulta-submit');
+  const errorBox = document.querySelector<HTMLParagraphElement>('#form-error');
+
+  if (form && configEl && submit && errorBox) {
+    const config: WaConfig = JSON.parse(configEl.textContent ?? '{}');
+
+    const checkin = form.elements.namedItem('checkin') as HTMLInputElement;
+    const checkout = form.elements.namedItem('checkout') as HTMLInputElement;
+    const guests = form.elements.namedItem('guests') as HTMLInputElement;
+    const room = form.elements.namedItem('room') as HTMLSelectElement;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const comment = form.elements.namedItem('comment') as HTMLTextAreaElement;
+
+    const todayIso = () => new Date().toISOString().slice(0, 10);
+
+    // La entrada no puede ser antes de hoy; la salida, no antes de la entrada.
+    const syncMins = () => {
+      checkin.min = todayIso();
+      checkout.min = checkin.value || todayIso();
+    };
+    syncMins();
+    checkin.addEventListener('change', syncMins);
+
+    const showError = (message: string, field: HTMLElement) => {
+      errorBox.textContent = message;
+      errorBox.hidden = false;
+      field.focus();
+    };
+
+    const clearError = () => {
+      errorBox.hidden = true;
+      errorBox.textContent = '';
+    };
+
+    submit.addEventListener('click', (event) => {
+      event.preventDefault();
+      clearError();
+
+      if (!checkin.value || checkin.value < todayIso()) {
+        showError(config.errors.checkin, checkin);
+        return;
+      }
+      if (!checkout.value || checkout.value <= checkin.value) {
+        showError(config.errors.dates, checkout);
+        return;
+      }
+      if (!name.value.trim()) {
+        showError(config.errors.name, name);
+        return;
+      }
+
+      const data: ConsultaData = {
+        lang: config.lang,
+        checkin: checkin.value,
+        checkout: checkout.value,
+        guests: Number(guests.value) || 1,
+        room: room.value,
+        name: name.value.trim(),
+        comment: comment.value,
+      };
+
+      // TODO (paso 15 — Analytics): registrar el evento `consulta_whatsapp`
+      // con { lang, room } (sin datos personales) antes de abrir WhatsApp.
+
+      window.location.href = buildWhatsappUrl(config.number, data, config.labels);
+    });
+  }
+</script>

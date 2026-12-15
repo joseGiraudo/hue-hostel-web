@@ -24,6 +24,10 @@
   "about.body2": "A sunny deck, cosy corners to unwind and travellers from everywhere sharing the same relaxed vibe. Come at your own pace and stay as long as you like.",
   "about.imageAlt": "Guests hanging out on Hué's sunny deck",
 
+  "avail.eyebrow": "Book directly",
+  "avail.title": "Check availability on WhatsApp",
+  "avail.body": "Message us and we'll get right back to you. No middlemen, no platform fees.",
+
   "form.checkin": "Check-in",
   "form.checkout": "Check-out",
   "form.guests": "Guests",
@@ -33,6 +37,14 @@
   "form.comment": "Comment (optional)",
   "form.submit": "Ask on WhatsApp",
   "form.error.dates": "Check-out must be after check-in",
+  "form.error.checkin": "Check-in can't be before today",
+  "form.error.name": "Enter your name",
+  "form.wa.intro": "Hi! I'd like to check availability at Hué",
+  "form.wa.nights_one": "night",
+  "form.wa.nights_other": "nights",
+  "form.wa.guests_one": "guest",
+  "form.wa.guests_other": "guests",
+  "form.wa.lang": "Language",
 
   "rooms.eyebrow": "Rooms",
   "rooms.title": "Choose how you want to sleep",

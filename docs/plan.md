@@ -19,7 +19,7 @@ Una tarea por sesión de Claude Code. Para las tareas grandes, empezar en modo p
 - [x] **12. Preguntas frecuentes**
 
 ## Etapa 3 — Conversión
-- [ ] **13. Formulario de WhatsApp.** *"Implementá el formulario según docs/diseno.md: validación, mensaje en los 3 idiomas, enlace wa.me y alternativa sin JS. Agregá tests unitarios de la función que arma el mensaje."*
+- [x] **13. Formulario de WhatsApp.** *"Implementá el formulario según docs/diseno.md: validación, mensaje en los 3 idiomas, enlace wa.me y alternativa sin JS. Agregá tests unitarios de la función que arma el mensaje."*
 - [ ] **14. Botón flotante de WhatsApp**
 - [ ] **15. Analytics** con los eventos `consulta_whatsapp` y `click_whatsapp`
 
