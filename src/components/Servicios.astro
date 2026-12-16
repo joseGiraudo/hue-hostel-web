@@ -73,13 +73,16 @@ const servicios = (await getCollection('servicios')).sort(
     padding: 0;
     display: grid;
     gap: var(--space-8) var(--space-6);
-    grid-template-columns: repeat(2, 1fr);
+    /* minmax(0, …): deja que las columnas se encojan; si no, un nombre largo
+       (p. ej. "Estacionamiento") ensancha la grilla y desborda en celular. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .service {
     display: flex;
     align-items: center;
     gap: var(--space-4);
+    min-width: 0;
   }
 
   /* Disco --mint-100 de 52px con el ícono de 24px en --sea-700. */
@@ -101,6 +104,8 @@ const servicios = (await getCollection('servicios')).sort(
 
   .service__name {
     color: var(--ink);
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   @media (min-width: 760px) {

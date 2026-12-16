@@ -33,8 +33,9 @@ const navItems = [
         {navItems.map((item) => <a href={item.href}>{t(lang, item.key)}</a>)}
       </nav>
       <LangSwitcher lang={lang} />
-      <a class="btn btn-primary btn-sm" href={`${home}#disponibilidad`}>
-        {t(lang, 'cta.availability')}
+      <a class="btn btn-primary btn-sm header-cta" href={`${home}#disponibilidad`}>
+        <span class="header-cta__full">{t(lang, 'cta.availability')}</span>
+        <span class="header-cta__short">{t(lang, 'cta.availabilityShort')}</span>
       </a>
     </div>
   </div>
@@ -107,10 +108,25 @@ const navItems = [
     color: var(--sea-700);
   }
 
+  /* CTA del header: texto completo en escritorio, versión corta en celular
+     (evita que la pastilla desborde el ancho de pantalla). Solo se muestra uno:
+     el oculto con display:none tampoco lo leen los lectores de pantalla. */
+  .header-cta__short {
+    display: none;
+  }
+
   /* En celular se ocultan los enlaces; quedan idioma y botón. */
   @media (max-width: 860px) {
     .site-nav {
       display: none;
+    }
+
+    .header-cta__full {
+      display: none;
+    }
+
+    .header-cta__short {
+      display: inline;
     }
 
     .site-header__pill {
