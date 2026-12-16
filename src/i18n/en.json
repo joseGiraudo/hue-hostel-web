@@ -5,6 +5,11 @@
   "meta.title": "Hué Hostel — Punta del Diablo, Uruguay",
   "meta.description": "Hostel in Punta del Diablo, Uruguay. Slow days by the sea. Check availability directly on WhatsApp, no booking fees.",
 
+  "notFound.metaTitle": "Page not found — Hué Hostel",
+  "notFound.title": "Page not found",
+  "notFound.body": "The page you're looking for doesn't exist or has moved.",
+  "notFound.cta": "Back to home",
+
   "nav.rooms": "Rooms",
   "nav.services": "Services",
   "nav.location": "Location",

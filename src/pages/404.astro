@@ -1,0 +1,48 @@
+---
+// Página 404. Al vivir en la raíz (no bajo [lang]), Astro genera dist/404.html,
+// que es lo que sirve Cloudflare (not_found_handling: "404-page" en
+// wrangler.jsonc) ante una URL inexistente. Se muestra en el idioma por
+// defecto; el header permite cambiarlo y volver a navegar.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, defaultLang } from '../i18n/utils';
+
+const lang = defaultLang;
+const home = `/${lang}/`;
+---
+
+<BaseLayout lang={lang} title={t(lang, 'notFound.metaTitle')} description={t(lang, 'notFound.body')}>
+  <section class="notfound container">
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <h1 class="text-h1 notfound__title">{t(lang, 'notFound.title')}</h1>
+    <p class="text-body-lg notfound__body">{t(lang, 'notFound.body')}</p>
+    <a class="btn btn-primary" href={home}>{t(lang, 'notFound.cta')}</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    /* Deja aire arriba para no quedar bajo el header fijo. */
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-24);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 60vh;
+    justify-content: center;
+  }
+
+  .notfound__code {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 18vw, 120px);
+    line-height: 1;
+    color: var(--sea-700);
+  }
+
+  .notfound__body {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-4);
+    max-width: 44ch;
+  }
+</style>
