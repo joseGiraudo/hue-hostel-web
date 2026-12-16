@@ -7,12 +7,12 @@ export const site = {
   instagram: 'https://instagram.com/huehostel',
   // URL pública del sitio (se usa para SEO, hreflang y sitemap más adelante).
   url: 'https://huehostel.uy',
-  // Mapa. Centrado en el pueblo hasta cargar la ubicación exacta (paso 19).
+  // Mapa. Coordenadas exactas de Hué Hostel (Punta del Diablo, Rocha).
   maps: {
     // Se inyecta como iframe recién al pulsar "Ver mapa" (carga diferida).
-    embed: 'https://www.google.com/maps?q=Punta%20del%20Diablo%2C%20Rocha%2C%20Uruguay&output=embed',
-    // Enlace "Cómo llegar" (abre Google Maps con la dirección como destino).
+    embed: 'https://www.google.com/maps?q=-34.0462389,-53.547462&output=embed',
+    // Enlace "Cómo llegar" (abre Google Maps con el hostel como destino).
     directions:
-      'https://www.google.com/maps/dir/?api=1&destination=Punta+del+Diablo%2C+Rocha%2C+Uruguay',
+      'https://www.google.com/maps/dir/?api=1&destination=-34.0462389,-53.547462',
   },
 } as const;

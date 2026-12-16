@@ -1,6 +1,6 @@
-<!-- Favicon placeholder. Reemplazar con el logo original del cliente (pendiente). -->
+<!-- Favicon: logo redondo de Hue Hostel. Disco arena con anillo y "Hue" en color ink. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Hué Hostel">
-  <rect width="32" height="32" rx="8" fill="#25606f" />
-  <text x="16" y="22" text-anchor="middle" fill="#fffdf8"
-    font-family="Unbounded, Outfit, system-ui, sans-serif" font-size="18" font-weight="600">H</text>
+  <circle cx="16" cy="16" r="15" fill="#fbf7ef" stroke="#3a2a1e" stroke-width="1.5" />
+  <text x="16" y="20.5" text-anchor="middle" fill="#3a2a1e"
+    font-family="Unbounded, Outfit, system-ui, sans-serif" font-size="12" font-weight="600">Hué</text>
 </svg>

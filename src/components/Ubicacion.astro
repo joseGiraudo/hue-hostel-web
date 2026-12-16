@@ -12,12 +12,13 @@ interface Props {
 
 const { lang } = Astro.props;
 
-// Distancias: destino traducible + valor placeholder (no se inventan datos).
+// Distancias: destino traducible + minutos editables + modo opcional.
+// `min`: poner el número real (string). `modo`: 'walk' | 'car' | null.
+// El modo se traduce vía i18n (location.mode.*); null = solo "X min".
 const distancias = [
-  'location.dist.beach',
-  'location.dist.terminal',
-  'location.dist.port',
-  'location.dist.santaTeresa',
+  { key: 'location.dist.beach', min: '5', modo: 'walk' },
+  { key: 'location.dist.terminal', min: '5', modo: 'car' },
+  { key: 'location.dist.santaTeresa', min: '20', modo: 'car' },
 ] as const;
 ---
 
@@ -30,15 +31,17 @@ const distancias = [
 
       <p class="location__address">
         <span class="text-label">{t(lang, 'location.addressLabel')}</span>
-        <span class="text-body-lg">[DIRECCIÓN]</span>
+        <span class="text-body-lg">Carrasco, 27200 Punta del Diablo, Rocha</span>
       </p>
 
       <ul class="location__distances" role="list">
         {
-          distancias.map((key) => (
+          distancias.map(({ key, min, modo }) => (
             <li class="location__dist">
               <span class="text-body">{t(lang, key)}</span>
-              <span class="text-body location__dist-value">[X] min</span>
+              <span class="text-body location__dist-value">
+                {min} min{modo ? ` ${t(lang, `location.mode.${modo}`)}` : ''}
+              </span>
             </li>
           ))
         }

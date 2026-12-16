@@ -84,6 +84,8 @@
   "location.dist.terminal": "Terminal",
   "location.dist.port": "Puerto",
   "location.dist.santaTeresa": "Parque Santa Teresa",
+  "location.mode.walk": "a pie",
+  "location.mode.car": "en auto",
   "location.mapLoad": "Ver mapa",
   "location.mapTitle": "Mapa de Hué en Punta del Diablo",
 
