@@ -42,7 +42,10 @@ const navItems = [
 
 <style>
   .site-header {
-    position: absolute;
+    /* Fijo: flota sobre el hero y sigue visible al scrollear (solo CSS; el
+       disco y la pastilla ya tienen fondo propio, así que se leen sobre
+       cualquier sección). El offset de las anclas vive en base.css. */
+    position: fixed;
     inset-inline: 0;
     top: 0;
     z-index: 50;

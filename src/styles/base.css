@@ -8,6 +8,23 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Header fijo (~80px escritorio): al saltar a una ancla, dejar ese espacio
+     arriba para que la sección no quede tapada. */
+  scroll-padding-top: 96px;
+}
+
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+}
+
+/* Desplazamiento suave a las anclas; se desactiva si el usuario pide menos
+   movimiento (accesibilidad). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
